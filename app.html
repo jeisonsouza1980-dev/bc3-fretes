@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BC3 Fretes – Plataforma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23F5B820' stroke-width='6' stroke-dasharray='52 18'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14171B;--s1:#1C2025;--s2:#252A31;--ln:#323941;--ink:#F4F5F7;--mut:#AAB2BC;--g:#F5B820;--gd:#2A2410;--ok:#4ADE80;--okb:#12301F;--bad:#F87171;--badb:#3A1717;--info:#7CB8FF;--infob:#13263D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.15}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{position:sticky;top:0;z-index:5;background:#101215;border-bottom:1px solid var(--ln)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin-right:auto;color:var(--ink);text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:50%;border:5px solid var(--g);border-right-color:transparent;display:block}
+.logo b{color:var(--g)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs a{padding:9px 14px;border-radius:10px;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px}
+.tabs a[aria-current=page]{background:var(--g);color:#14171B}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.who strong{color:var(--ink)}
+main{padding:28px 0 60px}
+.note{font-size:12px;color:var(--mut)}
+.banner{padding:14px 16px;border-radius:12px;margin-bottom:18px;font-size:14px}
+.banner.warn{background:var(--gd);color:#FFE29A}.banner.bad{background:var(--badb);color:#FECACA}.banner.info{background:var(--infob);color:#CFE4FF}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.title{font-size:28px;font-weight:800;margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 22px}
+h2{font-size:19px;font-weight:700}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--ln);background:var(--s2);font-weight:600;cursor:pointer}
+.btn.pri{background:var(--g);border-color:var(--g);color:#14171B;font-weight:700}
+.btn.ok{background:var(--okb);border-color:#1F5135;color:var(--ok)}
+.btn.no{background:var(--badb);border-color:#5A2323;color:var(--bad)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:13px}
+.btn.link{background:none;border:0;color:var(--g);padding:6px 0;min-height:0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tabs a:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+input,select,textarea{font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-weight:400}
+.f2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.err{color:var(--bad);font-size:13px;min-height:1em;margin:0}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-pendente,.p-enviada{background:var(--gd);color:var(--g)}.p-aprovado,.p-aceita,.p-aberta{background:var(--okb);color:var(--ok)}
+.p-recusado,.p-recusada,.p-cancelada{background:var(--badb);color:var(--bad)}.p-fechada{background:var(--infob);color:var(--info)}
+.route{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut)}
+.facts b{color:var(--ink);font-weight:600}
+.money{font-weight:800;color:var(--g);white-space:nowrap}
+.prop{border-top:1px solid var(--ln);padding-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.prop .who2{flex:1 1 220px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:22px}
+.kpi{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.kpi div{font-size:26px;font-weight:800}
+.kpi span{font-size:12px;color:var(--mut)}
+.choice{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.choice button{text-align:left;background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:22px;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.choice button:hover{border-color:var(--g)}
+.choice strong{font-size:18px}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--ln);border-radius:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--g);color:#14171B;font-weight:700;padding:12px 18px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;max-width:90vw}
+.toast.on{opacity:1}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-size:12px;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--ln)}
+td{padding:10px;border-bottom:1px solid var(--ln);vertical-align:top}
+.login{max-width:440px;margin:6vh auto 0}
+.login .card{padding:28px}
+.code{letter-spacing:.4em;font-size:22px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><i></i><span>BC3 <b>Fretes</b></span></a>
+<nav class="tabs" id="tabs"></nav>
+<div class="who" id="who"></div>
+</div></header>
+<main class="wrap" id="app" aria-live="polite"><p class="note">Carregando…</p></main>
+<div class="toast" id="toast" role="status"></div>
+<script src="/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const VEIC=['Fiorino/utilitário','VUC','3/4','Toco','Truck','Carreta','Carreta baú','Carreta sider','Bitrem','Rodotrem'];
+const UFS='AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
+const app=document.getElementById('app');
+const S={sb:null,session:null,admin:false,meus:[],pub:{},todos:{},cargas:[],props:[],atual:null,form:null,abre:{},filtro:{o:'',d:'',v:''},login:{etapa:'tel',tel:'',modo:'sms'},contatos:{}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const dt=t=>t?new Date(t).toLocaleDateString('pt-BR'):'—';
+const dia=d=>d?new Date(d+'T12:00').toLocaleDateString('pt-BR'):'—';
+const dig=s=>String(s||'').replace(/\D/g,'');
+const pill=s=>`<span class="pill p-${esc(s)}">${esc({pendente:'Aguardando aprovação',aprovado:'Aprovado',recusado:'Recusado',aberta:'Recebendo propostas',fechada:'Frete fechado',cancelada:'Cancelada',enviada:'Enviada',aceita:'Aceita',recusada:'Recusada'}[s]||s)}</span>`;
+const arrow='<svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true"><path d="M1 7h30M25 1l6 6-6 6" fill="none" stroke="#F5B820" stroke-width="2"/></svg>';
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3200)}
+function cpfOk(c){c=dig(c);if(c.length!==11||/^(\d)\1+$/.test(c))return false;for(let t=9;t<11;t++){let s=0;for(let i=0;i<t;i++)s+=c[i]*(t+1-i);if(((s*10)%11)%10!=c[t])return false}return true}
+function cnpjOk(c){c=dig(c);if(c.length!==14||/^(\d)\1+$/.test(c))return false;const calc=n=>{let s=0,p=n-7;for(let i=0;i<n;i++){s+=c[i]*p--;if(p<2)p=9}const r=s%11;return r<2?0:11-r};return calc(12)==c[12]&&calc(13)==c[13]}
+const msgErro=e=>{const m=e?.message||String(e||'');if(/duplicate key.*tipo_doc|perfis_tipo_doc/i.test(m))return'Este CPF/CNPJ já está cadastrado.';if(/duplicate key.*user_id_tipo/i.test(m))return'Você já tem um cadastro deste tipo.';if(/row-level security/i.test(m))return'Sem permissão. Seu cadastro precisa estar aprovado.';return m||'Tente de novo.'};
+const perfil=()=>S.meus.find(p=>p.id===S.atual);
+const nomeDe=id=>S.todos[id]?.nome||S.pub[id]?.nome||'—';
+const route=()=>(location.hash||'#inicio').slice(1);
+
+/* ---------- dados ---------- */
+async function carregar(){
+  const sb=S.sb;
+  const [m,p,c,x]=await Promise.all([
+    sb.from('perfis').select('*').order('criado_em'),
+    sb.from('perfis_publicos').select('*'),
+    sb.from('cargas').select('*').order('criado_em',{ascending:false}),
+    sb.from('propostas').select('*').order('criado_em',{ascending:false})]);
+  for(const r of[m,p,c,x])if(r.error)throw r.error;
+  const uid=S.session.user.id;
+  S.todos=Object.fromEntries(m.data.map(r=>[r.id,r]));
+  S.meus=m.data.filter(r=>r.user_id===uid);
+  S.pub=Object.fromEntries(p.data.map(r=>[r.id,r]));
+  S.cargas=c.data;S.props=x.data;
+  if(!S.meus.some(r=>r.id===S.atual)){let salvo=null;try{salvo=localStorage.getItem('bc3f_perfil')}catch(e){}S.atual=(S.meus.find(r=>r.id===salvo)||S.meus[0])?.id||null}
+  for(const k of S.cargas.filter(k=>k.status==='fechada'))if(!S.contatos[k.id]&&(S.meus.some(p=>p.id===k.empresa_id||p.id===k.motorista_id)||S.admin)){
+    const r=await sb.rpc('contato_frete',{cid:k.id});if(!r.error&&r.data?.[0])S.contatos[k.id]=r.data[0];
+  }
+}
+async function atualizar(){try{await carregar()}catch(e){toast('Erro ao carregar: '+msgErro(e))}const a=document.activeElement;if(a&&a.closest&&a.closest('form'))return;render()}
+function setAtual(id){S.atual=id;try{localStorage.setItem('bc3f_perfil',id)}catch(e){}}
+
+/* ---------- topo ---------- */
+function topo(){
+  const p=perfil(),r=route(),items=[];
+  if(S.session){items.push(['inicio','Início']);
+    if(p?.tipo==='empresa')items.push(['empresa','Minhas cargas']);
+    if(p?.tipo==='motorista')items.push(['motorista','Buscar fretes'],['propostas','Minhas propostas']);
+    if(S.admin)items.push(['admin','Administração']);}
+  document.getElementById('tabs').innerHTML=items.map(([h,t])=>`<a href="#${h}" ${r===h?'aria-current="page"':''}>${t}</a>`).join('');
+  document.getElementById('who').innerHTML=S.session?`${p?`<span><strong>${esc(p.nome)}</strong> · ${p.tipo==='empresa'?'Empresa':'Motorista'}</span>`:''}<button class="btn sm" data-act="sair">Sair</button>`:'';
+}
+function render(){
+  topo();
+  if(!S.sb)return;
+  if(!S.session)return vLogin();
+  const r=route(),p=perfil();
+  if(r==='empresa'&&p?.tipo==='empresa')return vEmpresa();
+  if(r==='motorista'&&p?.tipo==='motorista')return vBuscar();
+  if(r==='propostas'&&p?.tipo==='motorista')return vPropostas();
+  if(r==='admin'&&S.admin)return vAdmin();
+  vInicio();
+}
+
+/* ---------- login ---------- */
+function vLogin(){
+  const L=S.login;
+  let corpo;
+  if(L.modo==='sms'&&L.etapa==='tel')corpo=`<form id="flogin" class="stack" novalidate><label>Celular com DDD<input name="tel" inputmode="tel" autocomplete="tel" placeholder="(32) 99999-0000" value="${esc(L.tel)}" required></label><p class="err" id="elog"></p><button class="btn pri" type="submit">Receber código por SMS</button></form><button class="btn link" data-act="modo" data-m="email">Prefiro entrar com e-mail</button>`;
+  else if(L.modo==='sms')corpo=`<form id="fcode" class="stack" novalidate><p style="margin:0">Enviamos um código para <b>${esc(L.tel)}</b>.</p><label>Código de 6 dígitos<input class="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><p class="err" id="elog"></p><button class="btn pri" type="submit">Entrar</button></form><button class="btn link" data-act="trocatel">Usar outro número</button>`;
+  else if(L.etapa==='enviado')corpo=`<div class="banner info" style="margin:0">Enviamos um link de acesso para <b>${esc(L.email)}</b>. Abra o e-mail neste aparelho e toque no link.</div><button class="btn link" data-act="modo" data-m="sms">Voltar</button>`;
+  else corpo=`<form id="femail" class="stack" novalidate><label>E-mail<input name="email" type="email" autocomplete="email" required></label><p class="err" id="elog"></p><button class="btn pri" type="submit">Receber link de acesso</button></form><button class="btn link" data-act="modo" data-m="sms">Entrar com celular</button>`;
+  app.innerHTML=`<div class="login"><h1 class="title">Entrar na BC3 Fretes</h1><p class="sub">Empresas e caminhoneiros usam o mesmo acesso. No primeiro acesso você completa o cadastro.</p><div class="card stack">${corpo}</div></div>`;
+}
+function telE164(t){let d=dig(t);if(d.startsWith('55')&&d.length>=12)d=d.slice(2);if(d.length<10||d.length>11)return null;return'+55'+d}
+async function enviarCodigo(f){
+  const e=document.getElementById('elog'),tel=telE164(f.tel.value);
+  if(!tel){e.textContent='Informe o celular com DDD, ex.: (32) 99999-0000.';return}
+  f.querySelector('button').disabled=true;
+  const {error}=await S.sb.auth.signInWithOtp({phone:tel});
+  if(error){f.querySelector('button').disabled=false;e.textContent=/provider|phone/i.test(error.message)?'O login por SMS ainda está sendo ativado. Use a opção de e-mail por enquanto.':msgErro(error);return}
+  S.login={...S.login,etapa:'code',tel};render();
+}
+async function validarCodigo(f){
+  const e=document.getElementById('elog'),code=dig(f.code.value);
+  if(code.length!==6){e.textContent='Digite os 6 números do código.';return}
+  f.querySelector('button').disabled=true;
+  const {error}=await S.sb.auth.verifyOtp({phone:S.login.tel,token:code,type:'sms'});
+  if(error){f.querySelector('button').disabled=false;e.textContent='Código inválido ou expirado.'}
+}
+async function enviarEmail(f){
+  const e=document.getElementById('elog'),email=f.email.value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(email)){e.textContent='E-mail inválido.';return}
+  f.querySelector('button').disabled=true;
+  const {error}=await S.sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/app'}});
+  if(error){f.querySelector('button').disabled=false;e.textContent=msgErro(error);return}
+  S.login={...S.login,etapa:'enviado',email};render();
+}
+
+/* ---------- início / cadastro ---------- */
+function vInicio(){
+  if(S.form)return vCadastro(S.form);
+  const tipos=S.meus.map(p=>p.tipo);
+  let h=`<h1 class="title">${S.meus.length?'Seus perfis':'Complete seu cadastro'}</h1><p class="sub">${S.meus.length?'Escolha com qual perfil quer trabalhar agora.':'Diga se você é empresa ou caminhoneiro. O cadastro passa por aprovação da BC3.'}</p>`;
+  if(S.meus.length)h+=`<div class="grid" style="margin-bottom:28px">${S.meus.map(p=>`<div class="card stack"><div class="row between"><strong>${esc(p.nome)}</strong>${pill(p.status)}</div><div class="facts"><span>${p.tipo==='empresa'?'Empresa · CNPJ':'Motorista · CPF'} <b>${esc(p.doc)}</b></span><span><b>${esc(p.cidade)} – ${esc(p.uf)}</b></span>${p.tipo==='motorista'?`<span><b>${esc(p.veiculo)}</b> · ${esc(p.placa)}</span>`:''}</div><button class="btn ${S.atual===p.id?'':'pri'}" data-act="entrar" data-id="${esc(p.id)}">${S.atual===p.id?'Perfil ativo':'Usar este perfil'}</button></div>`).join('')}</div>`;
+  const falta=['empresa','motorista'].filter(t=>!tipos.includes(t));
+  if(falta.length)h+=`<h2 style="margin-bottom:12px">${S.meus.length?'Criar outro perfil':'Criar cadastro'}</h2><div class="choice">${falta.includes('empresa')?'<button data-act="novo" data-tipo="empresa"><strong>Sou empresa / embarcador</strong><span class="note">Publico cargas e contrato motoristas. Precisa de CNPJ.</span></button>':''}${falta.includes('motorista')?'<button data-act="novo" data-tipo="motorista"><strong>Sou caminhoneiro</strong><span class="note">Busco fretes e envio propostas. Precisa de CPF, CNH, RNTRC e placa.</span></button>':''}</div>`;
+  app.innerHTML=h;
+}
+function vCadastro(tipo){
+  const emp=tipo==='empresa',u=S.session.user;
+  app.innerHTML=`<h1 class="title">${emp?'Cadastro de empresa':'Cadastro de motorista'}</h1><p class="sub">Depois de enviado, o cadastro passa pela aprovação da BC3 antes de ${emp?'publicar cargas':'enviar propostas'}.</p>
+  <form class="card stack" id="fcad" novalidate><div class="f2">
+    <label>${emp?'Razão social':'Nome completo'}<input name="nome" required autocomplete="${emp?'organization':'name'}"></label>
+    <label>${emp?'CNPJ':'CPF'}<input name="doc" required inputmode="numeric" placeholder="${emp?'00.000.000/0000-00':'000.000.000-00'}"></label>
+    <label>Telefone / WhatsApp<input name="tel" required inputmode="tel" value="${esc(u.phone?'+'+u.phone:'')}"></label>
+    <label>E-mail<input name="email" type="email" ${emp?'required':''} value="${esc(u.email||'')}"></label>
+    <label>Cidade<input name="cidade" required></label>
+    <label>UF<select name="uf" required><option value="">Selecione</option>${UFS.map(x=>`<option>${x}</option>`).join('')}</select></label>
+    ${emp?'':`<label>Nº da CNH<input name="cnh" required inputmode="numeric"></label><label>RNTRC (ANTT)<input name="rntrc" required inputmode="numeric"></label><label>Placa do veículo<input name="placa" required placeholder="ABC1D23" style="text-transform:uppercase"></label><label>Tipo de veículo<select name="veiculo" required><option value="">Selecione</option>${VEIC.map(v=>`<option>${v}</option>`).join('')}</select></label><label>Capacidade (t)<input name="cap" type="number" min="0" step="0.5" required></label>`}
+  </div><p class="err" id="ecad"></p><div class="row"><button class="btn pri" type="submit">Enviar cadastro</button><button class="btn" type="button" data-act="voltar">Cancelar</button></div></form>`;
+}
+async function salvarCadastro(f){
+  const tipo=S.form,v=Object.fromEntries(new FormData(f)),e=document.getElementById('ecad');
+  for(const[k,x]of Object.entries(v))if(k!=='email'&&!String(x).trim()){e.textContent='Preencha todos os campos.';f.elements[k]?.focus();return}
+  if(tipo==='empresa'&&!cnpjOk(v.doc)){e.textContent='CNPJ inválido. Confira os números.';return}
+  if(tipo==='motorista'&&!cpfOk(v.doc)){e.textContent='CPF inválido. Confira os números.';return}
+  if(v.email&&!/^\S+@\S+\.\S+$/.test(v.email)){e.textContent='E-mail inválido.';return}
+  if(tipo==='empresa'&&!v.email){e.textContent='Informe o e-mail da empresa.';return}
+  const placa=(v.placa||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(tipo==='motorista'&&!/^[A-Z]{3}\d[A-Z0-9]\d{2}$/.test(placa)){e.textContent='Placa inválida (ex.: ABC1D23 ou ABC1234).';return}
+  const d={tipo,nome:v.nome.trim(),doc:v.doc.trim(),tel:v.tel.trim(),email:v.email.trim()||null,cidade:v.cidade.trim(),uf:v.uf};
+  if(tipo==='motorista')Object.assign(d,{cnh:v.cnh.trim(),rntrc:v.rntrc.trim(),placa,veiculo:v.veiculo,cap:Number(v.cap)});
+  f.querySelector('[type=submit]').disabled=true;
+  const {data,error}=await S.sb.from('perfis').insert(d).select().single();
+  if(error){f.querySelector('[type=submit]').disabled=false;e.textContent=msgErro(error);return}
+  S.form=null;setAtual(data.id);await atualizar();toast('Cadastro enviado para aprovação');location.hash=tipo==='empresa'?'#empresa':'#motorista';
+}
+
+/* ---------- empresa ---------- */
+function statusBanner(p,acao){
+  if(p.status==='pendente')return`<div class="banner warn">Seu cadastro está aguardando aprovação da BC3. Depois de aprovado você poderá ${acao}.</div>`;
+  if(p.status==='recusado')return`<div class="banner bad">Seu cadastro foi recusado. Fale com a BC3 para revisar os dados.</div>`;
+  return'';
+}
+function cargaTopo(c){
+  return`<div class="row between"><div class="route">${esc(c.oc)}/${esc(c.ou)} ${arrow} ${esc(c.dc)}/${esc(c.du)}</div>${pill(c.status)}</div><div class="facts"><span>Produto <b>${esc(c.produto)}</b></span><span>Peso <b>${esc(c.peso)} t</b></span><span>Veículo <b>${esc(c.veiculo)}</b></span><span>Coleta <b>${dia(c.coleta)}</b></span>${c.ref?`<span>Referência <b>${brl(c.ref)}</b></span>`:''}</div>${c.obs?`<div class="note">${esc(c.obs)}</div>`:''}`;
+}
+function vEmpresa(){
+  const p=perfil(),ok=p.status==='aprovado';
+  const minhas=S.cargas.filter(c=>c.empresa_id===p.id);
+  const novas=S.props.filter(x=>x.status==='enviada'&&minhas.some(c=>c.id===x.carga_id)).length;
+  app.innerHTML=`<h1 class="title">Minhas cargas</h1><p class="sub">${esc(p.nome)} · ${esc(p.cidade)} – ${esc(p.uf)}</p>${statusBanner(p,'publicar cargas')}
+  <div class="kpis"><div class="kpi"><div>${minhas.filter(c=>c.status==='aberta').length}</div><span>Cargas abertas</span></div><div class="kpi"><div>${novas}</div><span>Propostas aguardando</span></div><div class="kpi"><div>${minhas.filter(c=>c.status==='fechada').length}</div><span>Fretes fechados</span></div></div>
+  <details class="card" style="margin-bottom:22px" ${minhas.length?'':'open'}><summary style="cursor:pointer;font-weight:700;font-size:17px">Publicar nova carga</summary>
+  <form id="fcarga" class="stack" style="margin-top:16px" novalidate><div class="f2">
+    <label>Cidade de origem<input name="oc" required value="${esc(p.cidade)}"></label>
+    <label>UF origem<select name="ou" required>${UFS.map(u=>`<option ${u===p.uf?'selected':''}>${u}</option>`).join('')}</select></label>
+    <label>Cidade de destino<input name="dc" required></label>
+    <label>UF destino<select name="du" required><option value="">Selecione</option>${UFS.map(u=>`<option>${u}</option>`).join('')}</select></label>
+    <label>Produto<input name="produto" required placeholder="Ex.: caixas de papelão"></label>
+    <label>Peso (t)<input name="peso" type="number" min="0" step="0.1" required></label>
+    <label>Veículo<select name="veiculo" required><option value="">Selecione</option>${VEIC.map(v=>`<option>${v}</option>`).join('')}</select></label>
+    <label>Data de coleta<input name="coleta" type="date" required></label>
+    <label>Valor de referência (opcional)<input name="ref" type="number" min="0" step="10" placeholder="R$"></label>
+  </div><label>Observações<textarea name="obs" rows="2" placeholder="Horário, carga paletizada, ajudante…"></textarea></label><p class="err" id="ecarga"></p><div><button class="btn pri" type="submit" ${ok?'':'disabled'}>Publicar carga</button></div></form></details>
+  <div class="stack">${minhas.length?minhas.map(cardCargaEmpresa).join(''):'<div class="empty">Você ainda não publicou cargas.</div>'}</div>`;
+}
+function contatoHtml(c,lado){const k=S.contatos[c.id];if(!k)return'';return lado==='empresa'?`<div class="banner info" style="margin:0">Frete fechado com <b>${esc(k.motorista_nome)}</b> por <b>${brl(c.valor_fechado)}</b>. Contato: ${esc(k.motorista_tel||'—')} · ${esc(k.motorista_email||'—')} · ${esc(k.veiculo||'')} ${esc(k.placa||'')}</div>`:`<div class="banner info" style="margin:0">Frete fechado com <b>${esc(k.empresa_nome)}</b>. Contato: ${esc(k.empresa_tel||'—')} · ${esc(k.empresa_email||'—')}</div>`}
+function cardCargaEmpresa(c){
+  const ps=S.props.filter(x=>x.carga_id===c.id).sort((a,b)=>a.valor-b.valor);
+  let corpo='';
+  if(c.status==='fechada')corpo=contatoHtml(c,'empresa');
+  else if(c.status==='aberta'){
+    corpo=ps.length?ps.map(x=>{const m=S.pub[x.motorista_id]||{};return`<div class="prop"><div class="who2"><strong>${esc(m.nome||'Motorista')}</strong><div class="facts"><span>${esc(m.veiculo||'')} · ${esc(m.cap??'?')} t</span><span>${esc(m.cidade||'')} – ${esc(m.uf||'')}</span><span>Prazo <b>${esc(x.prazo)} dia(s)</b></span></div>${x.msg?`<div class="note">“${esc(x.msg)}”</div>`:''}</div><span class="money">${brl(x.valor)}</span>${x.status==='enviada'?`<button class="btn sm ok" data-act="aceitar" data-id="${esc(x.id)}">Aceitar</button><button class="btn sm no" data-act="recusar" data-id="${esc(x.id)}">Recusar</button>`:pill(x.status)}</div>`}).join(''):'<div class="note">Nenhuma proposta ainda. Motoristas aprovados já podem ver esta carga.</div>';
+    corpo+=`<div><button class="btn sm" data-act="cancelar" data-id="${esc(c.id)}">Cancelar carga</button></div>`;
+  }
+  return`<article class="card stack">${cargaTopo(c)}<div class="note">Publicada em ${dt(c.criado_em)} · ${ps.length} proposta(s)</div>${corpo}</article>`;
+}
+async function publicarCarga(f){
+  const v=Object.fromEntries(new FormData(f)),e=document.getElementById('ecarga');
+  for(const k of['oc','ou','dc','du','produto','peso','veiculo','coleta'])if(!String(v[k]).trim()){e.textContent='Preencha origem, destino, produto, peso, veículo e data.';f.elements[k]?.focus();return}
+  if(Number(v.peso)<=0){e.textContent='Informe um peso maior que zero.';return}
+  f.querySelector('[type=submit]').disabled=true;
+  const {error}=await S.sb.from('cargas').insert({empresa_id:S.atual,oc:v.oc.trim(),ou:v.ou,dc:v.dc.trim(),du:v.du,produto:v.produto.trim(),peso:Number(v.peso),veiculo:v.veiculo,coleta:v.coleta,ref:v.ref?Number(v.ref):null,obs:v.obs.trim()||null});
+  if(error){f.querySelector('[type=submit]').disabled=false;e.textContent=msgErro(error);return}
+  toast('Carga publicada');document.activeElement?.blur();await atualizar();
+}
+
+/* ---------- motorista ---------- */
+function vBuscar(){
+  const p=perfil(),ok=p.status==='aprovado',F=S.filtro;
+  let lista=S.cargas.filter(c=>c.status==='aberta');
+  if(F.o)lista=lista.filter(c=>c.ou===F.o);if(F.d)lista=lista.filter(c=>c.du===F.d);if(F.v)lista=lista.filter(c=>c.veiculo===F.v);
+  lista.sort((a,b)=>(a.ou===p.uf?0:1)-(b.ou===p.uf?0:1)||String(a.coleta).localeCompare(String(b.coleta)));
+  const sel=(n,val,opts,ph)=>`<label>${ph}<select data-filtro="${n}"><option value="">Todos</option>${opts.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select></label>`;
+  app.innerHTML=`<h1 class="title">Fretes disponíveis</h1><p class="sub">${esc(p.nome)} · ${esc(p.veiculo)} ${esc(p.placa)} · cargas saindo de ${esc(p.uf)} aparecem primeiro</p>${statusBanner(p,'enviar propostas')}
+  <div class="card f2" style="margin-bottom:20px">${sel('o',F.o,UFS,'Origem (UF)')}${sel('d',F.d,UFS,'Destino (UF)')}${sel('v',F.v,VEIC,'Veículo')}</div>
+  <div class="stack">${lista.length?lista.map(c=>cardCargaMotorista(c,p,ok)).join(''):'<div class="empty">Nenhuma carga aberta com esses filtros.</div>'}</div>`;
+}
+function cardCargaMotorista(c,p,ok){
+  const minha=S.props.find(x=>x.carga_id===c.id&&x.motorista_id===p.id);
+  let acao;
+  if(minha)acao=`<div class="row">Sua proposta: <span class="money">${brl(minha.valor)}</span> ${pill(minha.status)}</div>`;
+  else if(S.abre[c.id])acao=`<form class="f2" data-prop="${esc(c.id)}" novalidate><label>Seu valor (R$)<input name="valor" type="number" min="1" step="10" required></label><label>Prazo de entrega (dias)<input name="prazo" type="number" min="1" step="1" value="2" required></label><label style="grid-column:1/-1">Mensagem (opcional)<input name="msg" maxlength="200" placeholder="Disponível para coleta amanhã cedo"></label><div class="row"><button class="btn pri" type="submit">Enviar proposta</button><button class="btn" type="button" data-act="fecharprop" data-id="${esc(c.id)}">Cancelar</button></div><p class="err"></p></form>`;
+  else acao=`<div><button class="btn pri" data-act="abrirprop" data-id="${esc(c.id)}" ${ok?'':'disabled'}>Fazer proposta</button></div>`;
+  return`<article class="card stack">${cargaTopo(c)}<div class="note">${esc(nomeDe(c.empresa_id))} · publicada em ${dt(c.criado_em)}</div>${acao}</article>`;
+}
+async function enviarProposta(f){
+  const cid=f.dataset.prop,v=Object.fromEntries(new FormData(f)),e=f.querySelector('.err');
+  if(!(Number(v.valor)>0)){e.textContent='Informe o valor do frete.';return}
+  if(!(Number(v.prazo)>0)){e.textContent='Informe o prazo em dias.';return}
+  f.querySelector('[type=submit]').disabled=true;
+  const {error}=await S.sb.from('propostas').insert({carga_id:cid,motorista_id:S.atual,valor:Number(v.valor),prazo:Math.round(Number(v.prazo)),msg:v.msg.trim()||null});
+  if(error){f.querySelector('[type=submit]').disabled=false;e.textContent=/duplicate/i.test(error.message)?'Você já enviou proposta para esta carga.':msgErro(error);return}
+  delete S.abre[cid];toast('Proposta enviada');document.activeElement?.blur();await atualizar();
+}
+function vPropostas(){
+  const p=perfil(),ps=S.props.filter(x=>x.motorista_id===p.id);
+  app.innerHTML=`<h1 class="title">Minhas propostas</h1><p class="sub">Acompanhe o retorno das empresas.</p><div class="stack">${ps.length?ps.map(x=>{const c=S.cargas.find(k=>k.id===x.carga_id);if(!c)return'';return`<article class="card stack">${cargaTopo(c)}<div class="row between"><span>Sua proposta <span class="money">${brl(x.valor)}</span> · ${esc(x.prazo)} dia(s)</span>${pill(x.status)}</div>${x.status==='aceita'?contatoHtml(c,'motorista'):''}</article>`}).join(''):'<div class="empty">Você ainda não enviou propostas. Veja os fretes disponíveis.</div>'}</div>`;
+}
+
+/* ---------- admin ---------- */
+function vAdmin(){
+  const P=Object.values(S.todos),C=S.cargas,X=S.props;
+  const pend=P.filter(p=>p.status==='pendente');
+  app.innerHTML=`<h1 class="title">Administração</h1><p class="sub">Aprove cadastros e acompanhe a plataforma.</p>
+  <div class="kpis"><div class="kpi"><div>${P.filter(p=>p.tipo==='empresa').length}</div><span>Empresas</span></div><div class="kpi"><div>${P.filter(p=>p.tipo==='motorista').length}</div><span>Motoristas</span></div><div class="kpi"><div>${pend.length}</div><span>Aguardando aprovação</span></div><div class="kpi"><div>${C.filter(c=>c.status==='aberta').length}</div><span>Cargas abertas</span></div><div class="kpi"><div>${X.length}</div><span>Propostas</span></div><div class="kpi"><div>${brl(C.reduce((s,c)=>s+(c.status==='fechada'?Number(c.valor_fechado||0):0),0))}</div><span>Fretes fechados</span></div></div>
+  <h2 style="margin-bottom:12px">Cadastros para aprovar</h2>
+  <div class="stack" style="margin-bottom:28px">${pend.length?pend.map(p=>`<div class="card stack"><div class="row between"><strong>${esc(p.nome)}</strong><span class="note">${p.tipo==='empresa'?'Empresa':'Motorista'} · ${dt(p.criado_em)}</span></div><div class="facts"><span>${p.tipo==='empresa'?'CNPJ':'CPF'} <b>${esc(p.doc)}</b> ${(p.tipo==='empresa'?cnpjOk(p.doc):cpfOk(p.doc))?'✓ válido':'⚠ inválido'}</span><span><b>${esc(p.cidade)} – ${esc(p.uf)}</b></span><span>${esc(p.tel)} · ${esc(p.email||'—')}</span>${p.tipo==='motorista'?`<span>CNH <b>${esc(p.cnh)}</b></span><span>RNTRC <b>${esc(p.rntrc)}</b></span><span><b>${esc(p.veiculo)}</b> ${esc(p.placa)} · ${esc(p.cap)} t</span>`:''}</div><div class="row"><button class="btn sm ok" data-act="aprovar" data-id="${esc(p.id)}">Aprovar</button><button class="btn sm no" data-act="reprovar" data-id="${esc(p.id)}">Recusar</button></div></div>`).join(''):'<div class="empty">Nenhum cadastro pendente.</div>'}</div>
+  <h2 style="margin-bottom:12px">Todos os cadastros</h2>
+  <div class="card scroll" style="margin-bottom:28px"><table><thead><tr><th>Nome</th><th>Tipo</th><th>Documento</th><th>Cidade</th><th>Status</th></tr></thead><tbody>${P.map(p=>`<tr><td>${esc(p.nome)}</td><td>${p.tipo==='empresa'?'Empresa':'Motorista'}</td><td>${esc(p.doc)}</td><td>${esc(p.cidade)} – ${esc(p.uf)}</td><td>${pill(p.status)}</td></tr>`).join('')||'<tr><td colspan="5" class="note">Nenhum cadastro.</td></tr>'}</tbody></table></div>
+  <h2 style="margin-bottom:12px">Todas as cargas</h2>
+  <div class="card scroll"><table><thead><tr><th>Rota</th><th>Empresa</th><th>Veículo</th><th>Propostas</th><th>Status</th><th>Valor</th></tr></thead><tbody>${C.map(c=>`<tr><td>${esc(c.oc)}/${esc(c.ou)} → ${esc(c.dc)}/${esc(c.du)}</td><td>${esc(nomeDe(c.empresa_id))}</td><td>${esc(c.veiculo)}</td><td>${X.filter(x=>x.carga_id===c.id).length}</td><td>${pill(c.status)}</td><td class="money">${c.valor_fechado?brl(c.valor_fechado):'—'}</td></tr>`).join('')||'<tr><td colspan="6" class="note">Nenhuma carga.</td></tr>'}</tbody></table></div>`;
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,id=b.dataset.id;
+  if(a==='sair'){await S.sb.auth.signOut();return}
+  if(a==='modo'){S.login={etapa:b.dataset.m==='sms'?'tel':'email',tel:S.login.tel,modo:b.dataset.m};render();return}
+  if(a==='trocatel'){S.login.etapa='tel';render();return}
+  if(a==='novo'){S.form=b.dataset.tipo;render();return}
+  if(a==='voltar'){S.form=null;render();return}
+  if(a==='entrar'){setAtual(id);const t=S.meus.find(p=>p.id===id)?.tipo;location.hash=t==='empresa'?'#empresa':'#motorista';render();return}
+  if(a==='abrirprop'){S.abre[id]=1;render();return}
+  if(a==='fecharprop'){delete S.abre[id];render();return}
+  b.disabled=true;let r;
+  if(a==='aceitar')r=await S.sb.rpc('aceitar_proposta',{pid:id});
+  if(a==='recusar')r=await S.sb.rpc('recusar_proposta',{pid:id});
+  if(a==='cancelar')r=await S.sb.from('cargas').update({status:'cancelada'}).eq('id',id);
+  if(a==='aprovar')r=await S.sb.from('perfis').update({status:'aprovado'}).eq('id',id);
+  if(a==='reprovar')r=await S.sb.from('perfis').update({status:'recusado'}).eq('id',id);
+  if(r?.error){toast('Erro: '+msgErro(r.error));b.disabled=false;return}
+  toast({aceitar:'Frete fechado',recusar:'Proposta recusada',cancelar:'Carga cancelada',aprovar:'Cadastro aprovado',reprovar:'Cadastro recusado'}[a]||'Feito');
+  await atualizar();
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(f.id==='flogin')enviarCodigo(f);else if(f.id==='fcode')validarCodigo(f);else if(f.id==='femail')enviarEmail(f);
+  else if(f.id==='fcad')salvarCadastro(f);else if(f.id==='fcarga')publicarCarga(f);else if(f.dataset.prop)enviarProposta(f);
+});
+document.addEventListener('change',e=>{const n=e.target.dataset.filtro;if(n){S.filtro[n]=e.target.value;render()}});
+addEventListener('hashchange',()=>{S.form=null;render()});
+
+/* ---------- início ---------- */
+(async()=>{
+  const C=window.BC3_CONFIG||{};
+  if(!window.supabase||!C.url||!C.key){app.innerHTML='<div class="banner bad">Não foi possível conectar ao servidor. Tente novamente em alguns minutos.</div>';return}
+  S.sb=window.supabase.createClient(C.url,C.key);
+  const ao=async session=>{
+    S.session=session;
+    if(session){
+      const r=await S.sb.rpc('reivindicar_admin');S.admin=!r.error&&r.data===true;
+      app.innerHTML='<p class="note">Carregando seus dados…</p>';
+      try{await carregar()}catch(e){app.innerHTML=`<div class="banner bad">Erro ao carregar: ${esc(msgErro(e))}</div>`;topo();return}
+      if(!S.meus.length&&route()!=='admin')location.hash='#inicio';
+    }
+    render();
+  };
+  const {data}=await S.sb.auth.getSession();
+  await ao(data.session);
+  S.sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'&&!S.session||ev==='SIGNED_OUT')ao(session)});
+  setInterval(()=>{if(S.session&&!document.hidden)atualizar()},30000);
+})();
+}
+</script>
+</body>
+</html>
