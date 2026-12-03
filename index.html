@@ -1,1 +1,126 @@
-TESTE
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BC3 Fretes – Negocie fretes direto com o caminhoneiro</title>
+<meta name="description" content="Plataforma de negociação de fretes da BC3: publique sua carga, receba propostas de motoristas verificados e acompanhe a entrega.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23F5B820' stroke-width='6' stroke-dasharray='52 18'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#14171B}
+a{color:#F5B820}a:hover{opacity:.9}
+html{scroll-behavior:smooth}
+@media (max-width:640px){h1{font-size:38px!important}h2{font-size:28px!important}nav{display:none!important}}
+</style>
+</head>
+<body>
+<div style="font-family:Poppins,system-ui,sans-serif;background:#14171B;color:#FFFFFF;min-height:100vh">
+<header style="border-bottom:1px solid #2A3038">
+<div style="max-width:1240px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="width:40px;height:40px;border-radius:50%;border:6px solid #F5B820;border-right-color:transparent;box-sizing:border-box"></div>
+<div style="display:flex;flex-direction:column;line-height:1.1"><span style="font-weight:800;font-size:20px">BC3 <span style="color:#F5B820">Fretes</span></span><span style="font-size:11px;color:#A9B1BB">Negociação de cargas</span></div>
+</div>
+<nav style="display:flex;flex-wrap:wrap;gap:28px;font-size:14px;font-weight:500">
+<a href="#como" style="color:#FFFFFF;text-decoration:none">Como funciona</a><a href="#recursos" style="color:#FFFFFF;text-decoration:none">Recursos</a><a href="#motoristas" style="color:#FFFFFF;text-decoration:none">Para motoristas</a><a href="#planos" style="color:#FFFFFF;text-decoration:none">Planos</a>
+</nav>
+<div style="display:flex;gap:12px">
+<a href="#planos" style="padding:11px 20px;border:1px solid #F5B820;border-radius:999px;color:#F5B820;text-decoration:none;font-size:14px;font-weight:600">Entrar</a>
+<a href="#planos" style="padding:11px 20px;background:#F5B820;border-radius:999px;color:#14171B;text-decoration:none;font-size:14px;font-weight:700">Cadastrar empresa</a>
+</div>
+</div>
+</header>
+<section style="max-width:1240px;margin:0 auto;padding:72px 24px 80px;display:flex;flex-wrap:wrap;gap:56px;align-items:center;box-sizing:border-box">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<span style="align-self:flex-start;padding:6px 14px;border-radius:999px;background:#2A2410;color:#F5B820;font-size:13px;font-weight:600">Plataforma de fretes para indústrias e transportadoras</span>
+<h1 style="margin:0;font-size:56px;line-height:1.08;font-weight:800">Publique a carga. <span style="color:#F5B820">Negocie direto</span> com o caminhoneiro.</h1>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#C5CBD3;max-width:560px">Encontre motoristas verificados perto da sua carga, receba propostas, feche o frete e acompanhe a viagem até a entrega, sem intermediários.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px">
+<a href="#planos" style="padding:16px 28px;background:#F5B820;border-radius:12px;color:#14171B;text-decoration:none;font-weight:700;font-size:16px">Publicar minha carga</a>
+<a href="#motoristas" style="padding:16px 28px;border:1px solid #3A424C;border-radius:12px;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px">Sou caminhoneiro</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;font-size:14px;color:#A9B1BB"><span>✓ Motoristas com RNTRC validado</span><span>✓ Pagamento protegido</span><span>✓ CT-e e MDF-e integrados</span></div>
+</div>
+<div style="flex:1 1 420px;min-width:0;background:#1E2227;border:1px solid #2E353E;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;font-size:16px">Carga #[Nº]</span><span style="padding:4px 12px;border-radius:999px;background:#F5B820;color:#14171B;font-size:12px;font-weight:700">Recebendo propostas</span></div>
+<div style="display:flex;align-items:center;gap:14px">
+<div style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-size:12px;color:#A9B1BB">Origem</span><span style="font-weight:600">Ubá – MG</span></div>
+<svg width="40" height="16" viewBox="0 0 40 16" aria-hidden="true"><path d="M2 8h34M30 2l6 6-6 6" fill="none" stroke="#F5B820" stroke-width="2"/></svg>
+<div style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-size:12px;color:#A9B1BB">Destino</span><span style="font-weight:600">Goiânia – GO</span></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px">
+<div style="background:#14171B;border-radius:10px;padding:10px"><div style="color:#A9B1BB">Produto</div><div style="font-weight:600">Caixas papelão</div></div>
+<div style="background:#14171B;border-radius:10px;padding:10px"><div style="color:#A9B1BB">Peso</div><div style="font-weight:600">[peso] t</div></div>
+<div style="background:#14171B;border-radius:10px;padding:10px"><div style="color:#A9B1BB">Veículo</div><div style="font-weight:600">Carreta baú</div></div>
+</div>
+<div style="font-size:13px;color:#A9B1BB;font-weight:600;margin-top:4px">Propostas recebidas</div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#262B31"><div style="width:38px;height:38px;border-radius:50%;background:#3A424C;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none">JS</div><div style="flex:1;display:flex;flex-direction:column"><span style="font-weight:600;font-size:14px">João S. · Carreta baú</span><span style="font-size:12px;color:#A9B1BB">★ 4,9 · 312 viagens · a 18 km</span></div><span style="font-weight:700;color:#F5B820">R$ [valor]</span></div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#262B31"><div style="width:38px;height:38px;border-radius:50%;background:#3A424C;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none">MR</div><div style="flex:1;display:flex;flex-direction:column"><span style="font-weight:600;font-size:14px">Marcos R. · Truck</span><span style="font-size:12px;color:#A9B1BB">★ 4,8 · 145 viagens · a 32 km</span></div><span style="font-weight:700;color:#F5B820">R$ [valor]</span></div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#262B31"><div style="width:38px;height:38px;border-radius:50%;background:#3A424C;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none">AL</div><div style="flex:1;display:flex;flex-direction:column"><span style="font-weight:600;font-size:14px">Ana L. · Carreta baú</span><span style="font-size:12px;color:#A9B1BB">★ 5,0 · 88 viagens · a 40 km</span></div><span style="font-weight:700;color:#F5B820">R$ [valor]</span></div>
+<button style="padding:14px;border:0;border-radius:12px;background:#F5B820;color:#14171B;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer">Aceitar melhor proposta</button>
+</div>
+</section>
+<section id="como" style="background:#1A1E23;padding:80px 24px">
+<div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:640px"><span style="color:#F5B820;font-weight:600;font-size:14px">COMO FUNCIONA</span><h2 style="margin:0;font-size:38px;font-weight:800">Do anúncio da carga à entrega, em um só lugar</h2></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
+<div style="background:#14171B;border:1px solid #2A3038;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px"><span style="width:40px;height:40px;border-radius:10px;background:#F5B820;color:#14171B;font-weight:800;display:flex;align-items:center;justify-content:center">1</span><h3 style="margin:0;font-size:18px;font-weight:700">Publique a carga</h3><p style="margin:0;font-size:14px;line-height:1.6;color:#C5CBD3">Origem, destino, peso, tipo de veículo e prazo. Pode vir direto do seu ERP.</p></div>
+<div style="background:#14171B;border:1px solid #2A3038;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px"><span style="width:40px;height:40px;border-radius:10px;background:#F5B820;color:#14171B;font-weight:800;display:flex;align-items:center;justify-content:center">2</span><h3 style="margin:0;font-size:18px;font-weight:700">Receba propostas</h3><p style="margin:0;font-size:14px;line-height:1.6;color:#C5CBD3">Motoristas verificados próximos da carga enviam valor e prazo.</p></div>
+<div style="background:#14171B;border:1px solid #2A3038;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px"><span style="width:40px;height:40px;border-radius:10px;background:#F5B820;color:#14171B;font-weight:800;display:flex;align-items:center;justify-content:center">3</span><h3 style="margin:0;font-size:18px;font-weight:700">Feche o frete</h3><p style="margin:0;font-size:14px;line-height:1.6;color:#C5CBD3">Compare avaliações e histórico, negocie pelo chat e aceite a melhor proposta.</p></div>
+<div style="background:#14171B;border:1px solid #2A3038;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px"><span style="width:40px;height:40px;border-radius:10px;background:#F5B820;color:#14171B;font-weight:800;display:flex;align-items:center;justify-content:center">4</span><h3 style="margin:0;font-size:18px;font-weight:700">Acompanhe e pague</h3><p style="margin:0;font-size:14px;line-height:1.6;color:#C5CBD3">Rastreamento em tempo real e pagamento liberado na confirmação da entrega.</p></div>
+</div>
+</div>
+</section>
+<section id="recursos" style="padding:80px 24px">
+<div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:640px"><span style="color:#F5B820;font-weight:600;font-size:14px">RECURSOS</span><h2 style="margin:0;font-size:38px;font-weight:800">Segurança e controle em cada frete</h2></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+<div style="border:1px solid #2A3038;border-radius:16px;padding:24px;display:flex;gap:16px;background:#1A1E23"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9" fill="none" stroke="#F5B820" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="#F5B820" stroke-width="2"/></svg><div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font-size:17px;font-weight:700">Motoristas verificados</h3><p style="margin:0;font-size:14px;line-height:1.6;color:#C5CBD3">CNH, RNTRC/ANTT, placa e antecedentes conferidos antes do primeiro frete.</p></div></div>
+<div style="border:1px solid #2A3038;border-radius:16px;padding:24px;display:flex;gap:16px;background:#1A1E23"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9" fill="none" stroke="#F5B820" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="#F5B820" stroke-width="2"/></svg><div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font-size:17px;font-weight:700">Negociação direta</h3><p style="margin:0;font-size:14px;line-height:1.6;color:#C5CBD3">Chat e contraproposta entre empresa e motorista, sem atravessador.</p></div></div>
+<div style="border:1px solid #2A3038;border-radius:16px;padding:24px;display:flex;gap:16px;background:#1A1E23"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9" fill="none" stroke="#F5B820" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="#F5B820" stroke-width="2"/></svg><div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font-size:17px;font-weight:700">Rastreamento em tempo real</h3><p style="margin:0;font-size:14px;line-height:1.6;color:#C5CBD3">Posição do veículo, paradas e previsão de chegada no painel e por link.</p></div></div>
+<div style="border:1px solid #2A3038;border-radius:16px;padding:24px;display:flex;gap:16px;background:#1A1E23"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9" fill="none" stroke="#F5B820" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="#F5B820" stroke-width="2"/></svg><div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font-size:17px;font-weight:700">Pagamento protegido</h3><p style="margin:0;font-size:14px;line-height:1.6;color:#C5CBD3">Valor reservado ao fechar e liberado ao motorista na entrega confirmada.</p></div></div>
+<div style="border:1px solid #2A3038;border-radius:16px;padding:24px;display:flex;gap:16px;background:#1A1E23"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9" fill="none" stroke="#F5B820" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="#F5B820" stroke-width="2"/></svg><div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font-size:17px;font-weight:700">CT-e, MDF-e e CIOT</h3><p style="margin:0;font-size:14px;line-height:1.6;color:#C5CBD3">Documentos fiscais do transporte emitidos dentro da plataforma.</p></div></div>
+<div style="border:1px solid #2A3038;border-radius:16px;padding:24px;display:flex;gap:16px;background:#1A1E23"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9" fill="none" stroke="#F5B820" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="#F5B820" stroke-width="2"/></svg><div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font-size:17px;font-weight:700">Avaliações e histórico</h3><p style="margin:0;font-size:14px;line-height:1.6;color:#C5CBD3">Notas de empresas e motoristas após cada viagem.</p></div></div>
+</div>
+</div>
+</section>
+<section style="padding:0 24px 80px">
+<div style="max-width:1240px;margin:0 auto;background:#F5B820;color:#14171B;border-radius:24px;padding:48px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;box-sizing:border-box">
+<div style="flex:1 1 480px;display:flex;flex-direction:column;gap:10px"><span style="font-weight:700;font-size:14px">INTEGRADO AO ERP KRP</span><h2 style="margin:0;font-size:32px;font-weight:800;line-height:1.2">Sua indústria publica a carga direto do pedido de venda</h2><p style="margin:0;font-size:16px;line-height:1.6">Clientes BC3 enviam peso, volumes e destino do KRP para a plataforma, sem redigitar. O frete fechado volta para o ERP com CT-e e MDF-e.</p></div>
+<a href="https://bc3.com.br" style="padding:16px 28px;background:#14171B;border-radius:12px;color:#FFFFFF;text-decoration:none;font-weight:700">Falar com especialista</a>
+</div>
+</section>
+<section id="motoristas" style="background:#1A1E23;padding:80px 24px">
+<div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 480px;display:flex;flex-direction:column;gap:18px">
+<span style="color:#F5B820;font-weight:600;font-size:14px">PARA CAMINHONEIROS</span>
+<h2 style="margin:0;font-size:38px;font-weight:800;line-height:1.15">Frete bom perto de você, com pagamento garantido</h2>
+<ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:16px;color:#C5CBD3;line-height:1.5"><li>Veja cargas pela rota que você já vai fazer, inclusive de retorno</li><li>Mande sua proposta e converse com a empresa pelo app</li><li>Receba na sua conta assim que a entrega for confirmada</li></ul>
+<a href="#planos" style="align-self:flex-start;padding:16px 28px;background:#F5B820;border-radius:12px;color:#14171B;text-decoration:none;font-weight:700">Baixar o app</a>
+</div>
+<div style="flex:1 1 360px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<div style="background:#14171B;border-radius:16px;padding:24px"><div style="font-size:32px;font-weight:800;color:#F5B820">[nº]</div><div style="font-size:14px;color:#C5CBD3">cargas publicadas por mês</div></div>
+<div style="background:#14171B;border-radius:16px;padding:24px"><div style="font-size:32px;font-weight:800;color:#F5B820">[nº]</div><div style="font-size:14px;color:#C5CBD3">empresas cadastradas</div></div>
+<div style="background:#14171B;border-radius:16px;padding:24px"><div style="font-size:32px;font-weight:800;color:#F5B820">Grátis</div><div style="font-size:14px;color:#C5CBD3">para o motorista</div></div>
+<div style="background:#14171B;border-radius:16px;padding:24px"><div style="font-size:32px;font-weight:800;color:#F5B820">24h</div><div style="font-size:14px;color:#C5CBD3">suporte na estrada</div></div>
+</div>
+</div>
+</section>
+<section id="planos" style="padding:80px 24px">
+<div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center"><span style="color:#F5B820;font-weight:600;font-size:14px">PLANOS PARA EMPRESAS</span><h2 style="margin:0;font-size:38px;font-weight:800">Comece com 15 dias grátis</h2></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+<div style="border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px;background:#1A1E23;color:#FFFFFF;border:1px solid #2A3038"><h3 style="margin:0;font-size:20px;font-weight:700">Básico</h3><div style="font-size:34px;font-weight:800">R$ [preço]<span style="font-size:14px;font-weight:500">/mês</span></div><p style="margin:0;font-size:14px;line-height:1.6;opacity:.85">Até [nº] cargas por mês, 1 usuário, propostas e chat.</p><a href="#planos" style="margin-top:8px;padding:14px;border-radius:12px;text-align:center;text-decoration:none;font-weight:700;background:#2A3038;color:#FFFFFF">Começar teste</a></div>
+<div style="border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px;background:#F5B820;color:#14171B;border:1px solid #2A3038"><h3 style="margin:0;font-size:20px;font-weight:700">Profissional</h3><div style="font-size:34px;font-weight:800">R$ [preço]<span style="font-size:14px;font-weight:500">/mês</span></div><p style="margin:0;font-size:14px;line-height:1.6;opacity:.85">Cargas ilimitadas, 5 usuários, rastreamento e pagamento protegido.</p><a href="#planos" style="margin-top:8px;padding:14px;border-radius:12px;text-align:center;text-decoration:none;font-weight:700;background:#14171B;color:#FFFFFF">Começar teste</a></div>
+<div style="border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px;background:#1A1E23;color:#FFFFFF;border:1px solid #2A3038"><h3 style="margin:0;font-size:20px;font-weight:700">Indústria + KRP</h3><div style="font-size:34px;font-weight:800">R$ [preço]<span style="font-size:14px;font-weight:500">/mês</span></div><p style="margin:0;font-size:14px;line-height:1.6;opacity:.85">Tudo do Profissional, integração com o ERP KRP e emissão de CT-e/MDF-e.</p><a href="#planos" style="margin-top:8px;padding:14px;border-radius:12px;text-align:center;text-decoration:none;font-weight:700;background:#2A3038;color:#FFFFFF">Começar teste</a></div>
+</div>
+</div>
+</section>
+<footer style="border-top:1px solid #2A3038;padding:32px 24px">
+<div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:#A9B1BB"><span>BC3 Fretes · uma solução BC3 Tecnologia em Software · Ubá – MG</span><span>Termos · Privacidade · Central de ajuda</span></div>
+</footer>
+</div>
+</body>
+</html>
